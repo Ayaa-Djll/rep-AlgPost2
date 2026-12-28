@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Import des fichiers — AlgPost Blida</title>
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages/import.css" />
+</head>
+<body>
+  <header id="app-navbar" class="app-navbar">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/img/logo-nav.png" alt="Algérie Poste" class="nav-logo">
+      <div class="nav-brand-col">
+        <span class="nav-wilaya-tag">WILAYA DE BLIDA</span>
+        <span class="nav-brand-sub">Analyse comptable &amp; réseau</span>
+      </div>
+    </a>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html">Tableau de bord</a>
+      <a class="nav-link" href="statistiques.html">Statistiques</a>
+      <a class="nav-link" href="import.html">Import</a>
+      <a class="nav-link" href="fichiers.html">Fichiers</a>
+      <a class="nav-link" href="operations.html">Opérations</a>
+      <a class="nav-link" href="bureaux.html">Bureaux</a>
+      <a class="nav-link" href="qualite.html">Qualité</a>
+      <a class="nav-link" href="utilisateurs.html">Utilisateurs</a>
+    </nav>
+    <div class="nav-right">
+      <button class="user-pill" id="userPill" type="button">
+        <span class="user-avatar">AY</span>
+        <span class="user-meta">
+          <span class="user-email">aya@gmail.com</span>
+          <span class="user-role">Super Administrateur 👑</span>
+        </span>
+        <span>▾</span>
+      </button>
+      <div class="user-menu" id="userMenu">
+        <button class="user-menu-btn" type="button" data-action="role">Rôle actif : Super Administrateur</button>
+        <button class="user-menu-btn" type="button" data-action="mode" id="userModeLabel">Mode : Données fictives (Mock)</button>
+      </div>
+      <button class="btn-logout" id="btnLogout" type="button"><span>Déconnexion</span></button>
+    </div>
+  </header>
+  <main class="page-container">
+  <div class="page-header"><div><h1 class="page-title">Import des fichiers</h1><p class="page-subtitle">Un fichier = un bureau = une journée comptable</p></div></div>
+  <section class="card"><div class="dropzone" id="dropzone"><div style="font-size:28px;color:var(--brand-blue)">☁</div><div style="font-weight:700;margin-top:6px">Glissez les fichiers Excel ici</div><div class="page-subtitle" style="margin-bottom:14px">.xlsx, plusieurs fichiers à la fois</div><button class="btn btn-outline" type="button">📄 Parcourir les fichiers</button><input type="file" id="excelInput" accept=".xlsx,.xls" multiple hidden /></div></section>
+  <section class="card">
+    <h2 id="queueTitle" style="margin:0 0 12px;font-size:16px">Fichiers à importer (3)</h2>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Fichier</th><th>Bureau</th><th>Journée comptable</th><th>Statut</th><th class="text-right">Action</th></tr></thead><tbody id="queueBody"></tbody></table></div>
+    <template id="queueRowTemplate">
+      <tr>
+        <td class="font-mono col-file"></td>
+        <td class="col-bureau"><strong></strong></td>
+        <td class="col-date"></td>
+        <td><span class="badge col-status"></span></td>
+        <td class="text-right">
+          <button class="btn btn-outline btn-sm" data-confirm="">✓ Confirmer cette date</button>
+          <button class="btn btn-outline btn-sm" data-remove="">✕ Retirer</button>
+        </td>
+      </tr>
+    </template>
+    <div class="import-actions-bar"><button class="btn btn-outline" id="btnClearQueue" type="button">🗑 Tout effacer</button><button class="btn btn-warning" id="btnValidateImport" type="button">✓ Valider et importer</button></div>
+  </section>
+  <section class="card">
+    <h2 style="margin:0 0 6px;font-size:16px">Résultat du dernier import</h2>
+    <div id="summaryPills" class="summary-pills">
+      <span class="badge badge-success" id="pillImported">58 fichiers importés</span>
+      <span class="badge badge-warning" id="pillVerify">5 à vérifier</span>
+      <span class="badge badge-danger" id="pillRejected">2 refusés</span>
+    </div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Fichier</th><th>Problème</th><th>Détail</th></tr></thead><tbody id="anomaliesBody"></tbody></table></div>
+    <template id="anomalyRowTemplate">
+      <tr><td class="font-mono col-file"></td><td><span class="badge col-problem"></span></td><td class="col-detail"></td></tr>
+    </template>
+    <div class="footer-actions"><button class="btn btn-outline" id="btnExportCsv" type="button">⬇ Exporter les anomalies (CSV)</button><a class="btn btn-outline" href="statistiques.html">📊 Voir les graphiques des bureaux importés</a></div>
+  </section>
+</main>
+  <div id="algpostModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <button type="button" class="modal-close" id="modalClose">×</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="modalCancel">Fermer</button>
+        <button type="button" class="btn btn-warning" id="modalOk">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+  <div id="chartTooltip" class="chart-tooltip"></div>
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/pages/import.js"></script>
+</body>
+</html>

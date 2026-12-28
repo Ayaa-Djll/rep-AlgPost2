@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion — AlgPost Blida</title>
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/pages/login.css">
+</head>
+<body>
+<svg class="bg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g class="grid"><path d="M0 500H1200M0 535H1200M0 585H1200M0 650H1200M600 440L-500 720M600 440L-150 720M600 440L150 720M600 440L400 720M600 440V720M600 440L800 720M600 440L1050 720M600 440L1350 720M600 440L1700 720"/></g>
+  <path class="net" d="M72 54L252 116L420 45L610 107L788 36L966 98L1136 54"/>
+  <g fill="#ffc212"><circle cx="72" cy="54" r="5"/><circle cx="420" cy="45" r="5"/><circle cx="788" cy="36" r="5"/><circle cx="1136" cy="54" r="5"/></g>
+  <g fill="#fff"><circle cx="252" cy="116" r="5"/><circle cx="610" cy="107" r="5"/><circle cx="966" cy="98" r="5"/><circle cx="160" cy="103" r="2"/><circle cx="480" cy="88" r="2"/><circle cx="755" cy="48" r="3"/><circle cx="893" cy="160" r="2"/><circle cx="128" cy="197" r="3"/><circle cx="1055" cy="353" r="2"/><circle cx="325" cy="120" r="2"/></g>
+  <g class="panel float"><rect x="-10" y="205" width="300" height="177" rx="14"/><rect x="908" y="80" width="258" height="152" rx="14"/><rect x="13" y="417" width="238" height="133" rx="14"/><rect x="888" y="373" width="296" height="186" rx="14"/></g>
+  <path class="trend" d="M13 355L53 329L93 342L133 298L172 311L212 267L252 249"/>
+  <circle cx="996" cy="160" r="42" fill="none" stroke="#ffffff55" stroke-width="12"/>
+  <circle cx="996" cy="160" r="42" fill="none" stroke="#ffc212" stroke-width="12" stroke-dasharray="170 264" transform="rotate(-90 996 160)"/>
+  <path d="M1066 137h80M1066 157h60M1066 176h70M13 227h80M13 242h140M912 397h89" stroke="#ffffff70" stroke-width="8" stroke-linecap="round"/>
+  <g fill="none" stroke="#ffffffcc" stroke-width="3" stroke-linejoin="round"><rect x="63" y="448" width="140" height="80" rx="6"/><path d="M66 454L133 494L200 454"/></g>
+  <g fill="#ffffff70"><path d="M912 497h26v44h-26zM955 461h26v80h-26zM997 479h26v62h-26zM1040 435h26v106h-26zM1083 453h26v88h-26z"/></g>
+  <rect x="1126" y="408" width="26" height="133" rx="3" fill="#ffc212"/>
+</svg>
+<main class="box">
+  <img src="assets/img/logo.png" alt="Algérie Poste" class="logo" onerror="this.outerHTML='<div class=&quot;mark&quot;>AP</div>'">
+  <p class="sub">Statistiques des bureaux de poste</p>
+  <form id="authForm" novalidate>
+    <label class="signup" hidden>E-mail<input id="email" type="email" autocomplete="email"></label>
+    <label>Nom utilisateur<input id="name" autocomplete="username" placeholder="M. mohamed bekarni"></label>
+    <label>Mot de passe<span class="pass"><input id="password" type="password" autocomplete="current-password"><button type="button" id="eye" aria-label="Afficher le mot de passe">👁</button></span></label>
+    <p id="msg" role="alert"></p>
+    <button class="go" id="submit">Se connecter</button>
+  </form>
+  <button type="button" class="link" id="forgot">Mot de passe oublié ?</button>
+  <button type="button" class="link" id="switch">Pas de compte ? S'inscrire</button>
+  <p class="note">Mode démonstration : aucune vérification réelle.</p>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="assets/js/pages/login.js"></script>
+</body>
+</html>

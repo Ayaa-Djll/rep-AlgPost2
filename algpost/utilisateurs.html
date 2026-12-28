@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utilisateurs et rôles — AlgPost Blida</title>
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages/utilisateurs.css" />
+</head>
+<body>
+  <header id="app-navbar" class="app-navbar">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/img/logo-nav.png" alt="Algérie Poste" class="nav-logo">
+      <div class="nav-brand-col">
+        <span class="nav-wilaya-tag">WILAYA DE BLIDA</span>
+        <span class="nav-brand-sub">Analyse comptable &amp; réseau</span>
+      </div>
+    </a>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html">Tableau de bord</a>
+      <a class="nav-link" href="statistiques.html">Statistiques</a>
+      <a class="nav-link" href="import.html">Import</a>
+      <a class="nav-link" href="fichiers.html">Fichiers</a>
+      <a class="nav-link" href="operations.html">Opérations</a>
+      <a class="nav-link" href="bureaux.html">Bureaux</a>
+      <a class="nav-link" href="qualite.html">Qualité</a>
+      <a class="nav-link" href="utilisateurs.html">Utilisateurs</a>
+    </nav>
+    <div class="nav-right">
+      <button class="user-pill" id="userPill" type="button">
+        <span class="user-avatar">AY</span>
+        <span class="user-meta">
+          <span class="user-email">aya@gmail.com</span>
+          <span class="user-role">Super Administrateur 👑</span>
+        </span>
+        <span>▾</span>
+      </button>
+      <div class="user-menu" id="userMenu">
+        <button class="user-menu-btn" type="button" data-action="role">Rôle actif : Super Administrateur</button>
+        <button class="user-menu-btn" type="button" data-action="mode" id="userModeLabel">Mode : Données fictives (Mock)</button>
+      </div>
+      <button class="btn-logout" id="btnLogout" type="button"><span>Déconnexion</span></button>
+    </div>
+  </header>
+  <main class="page-container">
+  <div class="page-header"><div><h1 class="page-title">Utilisateurs et rôles</h1><p class="page-subtitle">Qui peut voir et faire quoi</p></div><a class="btn btn-warning" href="#nouvel-utilisateur">+ Ajouter un utilisateur</a></div>
+  <section class="roles-grid"><div class="card"><strong style="color:var(--brand-blue)">👑 Super Administrateur</strong><p class="page-subtitle">Accès complet : import des fichiers, bureaux, utilisateurs, permissions et paramètres.</p></div><div class="card"><strong>👁 Visiteur</strong><p class="page-subtitle">Consultation seule : tableau de bord, statistiques, fichiers, opérations et qualité. Pas d'import.</p></div></section>
+  <section class="card" id="nouvel-utilisateur"><h2 style="margin:0 0 12px;font-size:16px">Nouvel utilisateur</h2><div class="user-form-grid"><div class="field-group"><label class="field-label" for="newUserName">Nom</label><input class="input" id="newUserName" placeholder="Karim B." /></div><div class="field-group"><label class="field-label" for="newUserEmail">E-mail</label><input class="input" id="newUserEmail" placeholder="karim@exemple.dz" /></div><div class="field-group"><label class="field-label" for="newUserRole">Rôle</label><select class="select" id="newUserRole"><option>Visiteur</option><option>Super Administrateur</option></select></div><button class="btn btn-warning" id="btnCreateUser" type="button">Créer</button></div></section>
+  <section class="card">
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Nom</th><th>E-mail</th><th>Rôle</th><th>Bureau</th><th class="text-right">Actions</th></tr></thead><tbody id="usersBody"></tbody></table></div>
+    <template id="userRowTemplate">
+      <tr>
+        <td class="col-name"><strong></strong></td>
+        <td class="col-email"></td>
+        <td class="col-role"><span class="badge"></span></td>
+        <td class="col-bureau"></td>
+        <td class="text-right">
+          <button class="btn btn-outline btn-sm" data-edit="">✎ Modifier</button>
+          <button class="btn btn-outline btn-sm" data-del="">🗑</button>
+        </td>
+      </tr>
+    </template>
+  </section>
+</main>
+  <div id="algpostModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <button type="button" class="modal-close" id="modalClose">×</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="modalCancel">Fermer</button>
+        <button type="button" class="btn btn-warning" id="modalOk">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+  <div id="chartTooltip" class="chart-tooltip"></div>
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/pages/utilisateurs.js"></script>
+</body>
+</html>

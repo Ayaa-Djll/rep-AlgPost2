@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau de bord — AlgPost Blida</title>
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages/dashboard.css" />
+</head>
+<body>
+  <header id="app-navbar" class="app-navbar">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/img/logo-nav.png" alt="Algérie Poste" class="nav-logo">
+      <div class="nav-brand-col">
+        <span class="nav-wilaya-tag">WILAYA DE BLIDA</span>
+        <span class="nav-brand-sub">Analyse comptable &amp; réseau</span>
+      </div>
+    </a>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html">Tableau de bord</a>
+      <a class="nav-link" href="statistiques.html">Statistiques</a>
+      <a class="nav-link" href="import.html">Import</a>
+      <a class="nav-link" href="fichiers.html">Fichiers</a>
+      <a class="nav-link" href="operations.html">Opérations</a>
+      <a class="nav-link" href="bureaux.html">Bureaux</a>
+      <a class="nav-link" href="qualite.html">Qualité</a>
+      <a class="nav-link" href="utilisateurs.html">Utilisateurs</a>
+    </nav>
+    <div class="nav-right">
+      <button class="user-pill" id="userPill" type="button">
+        <img src="assets/img/logo-nav.png" alt="Algérie Poste" class="nav-logo">
+        <span class="user-meta">
+          <span class="user-email">aya@gmail.com</span>
+          <span class="user-role">Super Administrateur 👑</span>
+        </span>
+        <span>▾</span>
+      </button>
+      <div class="user-menu" id="userMenu">
+        <button class="user-menu-btn" type="button" data-action="role">Rôle actif : Super Administrateur</button>
+        <button class="user-menu-btn" type="button" data-action="mode" id="userModeLabel">Mode : Données fictives (Mock)</button>
+      </div>
+      <button class="btn-logout" id="btnLogout" type="button"><span>Déconnexion</span></button>
+    </div>
+  </header>
+  <main class="page-container">
+  <div class="page-header">
+    <div><h1 class="page-title">Tableau de bord</h1><p class="page-subtitle">Wilaya de Blida, journée du 13/11/2026</p></div>
+    <div class="segmented">
+      <button class="segmented-btn is-active" data-period="7j" type="button">7 jours</button>
+      <button class="segmented-btn" data-period="30j" type="button">30 jours</button>
+      <button class="segmented-btn" data-period="mois" type="button">Ce mois</button>
+    </div>
+  </div>
+  <section class="kpi-grid-4">
+    <div class="card"><div class="kpi-label">Bureaux actifs</div><div class="kpi-value" id="kpiBureaux">104</div><div class="kpi-sub">tous les bureaux</div></div>
+    <div class="card"><div class="kpi-label">Fichiers reçus (jour J)</div><div class="kpi-value kpi-value-green" id="kpiRecus">98 / 104</div><div class="kpi-sub" id="kpiPct">94 %</div></div>
+    <div class="card"><div class="kpi-label">Pavé</div><div class="kpi-value" id="kpiPave">68 420</div><div class="kpi-sub">virements effectués</div></div>
+    <div class="card"><div class="kpi-label">Le montant total</div><div class="kpi-value" id="kpiMontant">3240000000 DA</div><div class="kpi-sub">vers les bureaux de poste</div></div>
+    <div class="card"><div class="kpi-label">Retards à rattraper</div><div class="kpi-value kpi-value-red" id="kpiRetards">6</div><div class="kpi-sub">fichiers anciens</div></div>
+  </section>
+  <section class="dash-mid-grid">
+    <div class="card">
+      <h2 class="page-subtitle" style="font-size:15px;font-weight:700;color:var(--text-primary);margin:0 0 12px">Opérations par jour (tous les bureaux)</h2>
+      <canvas id="opsLineChart" style="width:100%;height:245px;display:block"></canvas>
+      <div class="kpi-sub">En milliers d'opérations</div>
+    </div>
+    <div class="card">
+      <h2 class="page-subtitle" style="font-size:15px;font-weight:700;color:var(--text-primary);margin:0">Alertes</h2>
+      <div id="alertsChips" class="alert-pill-row">
+        <a class="badge badge-warning" id="alertLate" href="qualite.html">6 fichiers à rattraper</a>
+        <a class="badge badge-danger" id="alertSilent" href="qualite.html">3 bureaux sans fichier depuis 3 jours</a>
+        <a class="badge badge-info" id="alertDup" href="qualite.html">6 doublons détectés</a>
+      </div>
+      <a class="btn btn-outline" style="width:100%" href="qualite.html">👁 Voir la qualité</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2 id="rankTitle" class="page-subtitle" style="font-size:15px;font-weight:700;color:var(--text-primary);margin:0 0 14px">Classement des bureaux (opérations, 7 jours)</h2>
+    <div id="rankingList">
+      <div class="rank-row"><span class="rank-name">Blida RP</span><div class="rank-track"><div class="rank-fill" style="width:100%"></div></div><span class="rank-val text-right font-mono">18 200</span></div>
+      <div class="rank-row"><span class="rank-name">Boufarik RP</span><div class="rank-track"><div class="rank-fill" style="width:90%"></div></div><span class="rank-val text-right font-mono">16 540</span></div>
+      <div class="rank-row"><span class="rank-name">Meftah</span><div class="rank-track"><div class="rank-fill" style="width:87%"></div></div><span class="rank-val text-right font-mono">15 930</span></div>
+      <div class="rank-row"><span class="rank-name">Bougara</span><div class="rank-track"><div class="rank-fill" style="width:89%"></div></div><span class="rank-val text-right font-mono">16 200</span></div>
+      <div class="rank-row"><span class="rank-name">Mouzaia</span><div class="rank-track"><div class="rank-fill" style="width:84%"></div></div><span class="rank-val text-right font-mono">15 400</span></div>
+      <div class="rank-row"><span class="rank-name">Chiffa</span><div class="rank-track"><div class="rank-fill is-low" style="width:17%"></div></div><span class="rank-val text-right font-mono">3 100</span></div>
+      <div class="rank-row"><span class="rank-name">Hammam Melouane</span><div class="rank-track"><div class="rank-fill is-low" style="width:15%"></div></div><span class="rank-val text-right font-mono">2 700</span></div>
+    </div>
+  </section>
+</main>
+  <div id="algpostModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <button type="button" class="modal-close" id="modalClose">×</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="modalCancel">Fermer</button>
+        <button type="button" class="btn btn-warning" id="modalOk">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+  <div id="chartTooltip" class="chart-tooltip"></div>
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>
